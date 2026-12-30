@@ -100,6 +100,7 @@ module.exports = function (grunt) {
                         expand: true
                     },
                     { src: ['CHANGELOG.md'], dest: 'dist/equation-editor', expand: true },
+                    { src: 'lib/main/ts/Main.d.ts', dest: 'dist/equation-editor/plugin.d.ts' },
                     { cwd: 'src/demo/html/editor', src: ['**'], dest: 'dist/equation-editor/editor', expand: true, filter: 'isFile' },
                 ]
             },

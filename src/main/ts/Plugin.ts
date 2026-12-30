@@ -1,6 +1,7 @@
 import ButtonsTransformer, { ButtonConfig } from './ButtonsTransformer';
 import {
     LatexRenderer,
+    renderPendingEquationContent,
     toRuntimeEquationContent,
     toStoredEquationContent,
 } from './EquationContentTransformer';
@@ -1253,6 +1254,9 @@ const setup = (editor, url) => {
     });
 
     editor.on('SetContent', () => {
+        if (storageFormat === 'latex-html') {
+            renderPendingEquationContent(editor.getBody());
+        }
         setOnClickEquationContent(editor);
     });
 

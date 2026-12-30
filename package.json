@@ -1,6 +1,6 @@
 {
   "name": "@naviedu/tinymce-equation-plugin",
-  "version": "1.1.15",
+  "version": "1.1.17",
   "packageManager": "yarn@4.15.0",
   "description": "Equation Editor plugin for TinyMCE that uses MathLive",
   "scripts": {
@@ -56,9 +56,9 @@
     "CHANGELOG.txt",
     "LICENSE.txt"
   ],
-  "main": "./lib/main/ts/api/Main.js",
-  "module": "./lib/main/ts/api/Main.js",
-  "types": "./lib/main/ts/api/Main.d.ts",
+  "main": "./dist/equation-editor/plugin.js",
+  "module": "./dist/equation-editor/plugin.js",
+  "types": "./dist/equation-editor/plugin.d.ts",
   "license": "MIT",
   "directories": {
     "lib": "lib"
@@ -72,6 +72,6 @@
   },
   "homepage": "https://github.com/navieduz/tinymce-equation-editor#readme",
   "dependencies": {
-    "mathlive": "^0.110.0"
+    "mathlive": "0.112.1"
   }
 }

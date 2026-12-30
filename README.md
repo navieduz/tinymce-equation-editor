@@ -4,6 +4,8 @@
 
 Equation Editor plugin for [TinyMCE](http://www.tinymce.com/) that uses [MathLive](https://mathlive.io).
 
+MathLive is pinned to **0.112.1**. Rendering uses the browser API `renderMathInElement()` while preserving the original LaTeX for storage. Host pages that provide MathLive must use 0.112.1 as well.
+
 ![Screenshot](screenshot.png)
 
 Available commands: https://mathlive.io/reference.html
@@ -101,16 +103,13 @@ equation_editor_button_bar: [
 
 The default storage format keeps MathLive's rendered markup. To store a compact
 LaTeX-only HTML record, opt in with `equation_editor_storage_format: 'latex-html'`.
-The host page must load MathLive **before** its compiled demo/plugin script, then
-provide the renderer used to hydrate compact records in TinyMCE:
+The host page must load MathLive **before** its compiled demo/plugin script.
+The plugin hydrates compact records with `renderMathInElement()` by default:
 
 ```ts
 tinymce.init({
     // Other TinyMCE options...
     equation_editor_storage_format: 'latex-html',
-    equation_editor_config: {
-        render_latex: (latex) => (window as any).MathLive.convertLatexToMarkup(latex),
-    },
 });
 ```
 

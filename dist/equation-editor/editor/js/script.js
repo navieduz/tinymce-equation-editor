@@ -46,6 +46,7 @@ var app = new Vue({
         },
         getParams(evt) {
             let data = evt.data;
+            if (!data || typeof data !== 'object' || !data.equation_editor_button_groups) return;
             /*
             console.log('received', data);
             */
@@ -239,9 +240,16 @@ var app = new Vue({
         },
 
         sendLatex() {
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', () => this.sendLatex(), { once: true });
+                return;
+            }
+            const rendered = document.createElement('span');
+            rendered.textContent = '\\(' + this.latex + '\\)';
+            MathLive.renderMathInElement(rendered);
             var content = {
                 mceAction: 'equation-update',
-                html: MathLive.convertLatexToMarkup(this.latex),
+                html: rendered.innerHTML,
                 latex: this.latex,
             }
             //console.info('Send', content);
