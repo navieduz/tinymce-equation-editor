@@ -17,8 +17,8 @@ function init(selector, inline: boolean, buttonId: string, outputId: string) {
         plugins: 'code equation-editor',
         toolbar: 'equation-editor',
         content_css: [
-            'https://unpkg.com/mathlive@0.111.2/mathlive-static.css',
-            'https://unpkg.com/mathlive@0.111.2/mathlive-fonts.css'
+            'https://unpkg.com/mathlive@0.112.1/mathlive-static.css',
+            'https://unpkg.com/mathlive@0.112.1/mathlive-fonts.css'
         ],
         equation_editor_group: 'advanced',
         equation_editor_config: {

@@ -84,7 +84,10 @@ class FakeMathfield {
     }
 }
 
-function loadEditorMethods() {
+function loadEditorMethods(
+    onMessage: (content: any, origin: string) => void = () => undefined,
+    onReady?: (callback: () => void) => void
+) {
     const fs = require('fs');
     const vm = require('vm');
     let options: any;
@@ -92,7 +95,9 @@ function loadEditorMethods() {
 
     const context = {
         MathLive: {
-            convertLatexToMarkup: () => '',
+            renderMathInElement: (element: any) => {
+                element.innerHTML = '<span class="ML__latex">rendered fraction</span>';
+            },
             renderMathInDocument: () => undefined,
         },
         MathfieldElement() {
@@ -104,13 +109,20 @@ function loadEditorMethods() {
             return value;
         },
         document: {
+            readyState: onReady ? 'loading' : 'complete',
+            addEventListener: (name: string, callback: () => void) => {
+                onReady?.(() => {
+                    context.document.readyState = 'complete';
+                    callback();
+                });
+            },
             createElement: () => ({ className: '', style: {} }),
             getElementById: () => ({ appendChild: () => undefined }),
         },
         setTimeout: (callback) => setTimeout(callback, 0),
         window: {
             addEventListener: () => undefined,
-            parent: { postMessage: () => undefined },
+            parent: { postMessage: onMessage },
         },
     };
 
@@ -123,10 +135,42 @@ function loadEditorMethods() {
 }
 
 describe('Equation editor placeholder interaction', () => {
+    it('ignores messages that do not contain equation editor parameters', () => {
+        const methods = loadEditorMethods();
+        const editor = { currentGroup: ['existing'], latex: 'x' };
+        for (const data of [null, 'unrelated', {}, { type: 'keyboard' }]) {
+            methods.getParams.call(editor, { data });
+        }
+        expect(editor).to.deep.equal({ currentGroup: ['existing'], latex: 'x' });
+    });
+
+    it('waits for DOM readiness before sending the rendered formula', () => {
+        let content: any;
+        let ready: () => void;
+        const methods = loadEditorMethods((message) => { content = message; }, (callback) => { ready = callback; });
+        const editor = { latex: '\\frac{1}{2}', sendLatex: methods.sendLatex };
+        editor.sendLatex();
+        expect(content).to.equal(undefined);
+        ready();
+        expect(content.html).to.equal('<span class="ML__latex">rendered fraction</span>');
+        expect(content.latex).to.equal('\\frac{1}{2}');
+    });
+
+    it('sends rendered HTML and original LaTeX using the public renderer', () => {
+        let content: any;
+        const methods = loadEditorMethods((message) => { content = message; });
+        methods.sendLatex.call({ latex: '\\frac{1}{2}' });
+        expect(content).to.deep.equal({
+            mceAction: 'equation-update',
+            latex: '\\frac{1}{2}',
+            html: '<span class="ML__latex">rendered fraction</span>',
+        });
+    });
+
     it('pins every editor and demo MathLive asset to the compatible dependency version', () => {
         const fs = require('fs');
         const packageData = JSON.parse(fs.readFileSync('package.json', 'utf8'));
-        expect(packageData.dependencies.mathlive).to.equal('0.111.2');
+        expect(packageData.dependencies.mathlive).to.equal('0.112.1');
         for (const file of [
             'src/demo/html/editor/equation_editor.html',
             'src/demo/html/index.html',

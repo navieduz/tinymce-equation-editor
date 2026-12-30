@@ -1,4 +1,4 @@
-import { convertLatexToMarkup} from 'mathlive';
+import { renderMathInElement } from 'mathlive';
 export type LatexRenderer = (latex: string) => string;
 
 const createEquationDocument = (content: string): Document => {
@@ -20,7 +20,17 @@ const createRuntimeEquation = (
     runtimeEquation.contentEditable = 'false';
 
     try {
-        runtimeEquation.innerHTML = typeof renderLatex === 'function' ? renderLatex(latex) : convertLatexToMarkup(latex);
+        if (typeof renderLatex === 'function') {
+            runtimeEquation.innerHTML = renderLatex(latex);
+        } else {
+            const delimiters = display === 'block' ? ['\\[', '\\]'] : ['\\(', '\\)'];
+            runtimeEquation.textContent = delimiters[0] + latex + delimiters[1];
+            if (document.readyState === 'loading') {
+                runtimeEquation.dataset.equationRenderPending = 'true';
+            } else {
+                renderMathInElement(runtimeEquation);
+            }
+        }
     } catch (error) {
         runtimeEquation.textContent = latex;
         // tslint:disable-next-line:no-console
@@ -28,6 +38,31 @@ const createRuntimeEquation = (
     }
 
     return runtimeEquation;
+};
+
+export const renderPendingEquationContent = (root: HTMLElement): void => {
+    const selector = 'span.mq-math-mode[data-equation-render-pending]';
+    if (!root.querySelector(selector)) {
+        return;
+    }
+    const render = () => {
+        const equations = Array.prototype.slice.call(root.querySelectorAll(selector)) as HTMLSpanElement[];
+        for (const equation of equations) {
+            try {
+                renderMathInElement(equation);
+            } catch (error) {
+                equation.textContent = equation.dataset.latex || '';
+                // tslint:disable-next-line:no-console
+                console.warn('Unable to render equation LaTeX', error);
+            }
+            delete equation.dataset.equationRenderPending;
+        }
+    };
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', render, { once: true });
+    } else {
+        render();
+    }
 };
 
 const shouldParseTextNode = (textNode: Text): boolean => {
