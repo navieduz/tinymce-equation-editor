@@ -123,6 +123,25 @@ function loadEditorMethods() {
 }
 
 describe('Equation editor placeholder interaction', () => {
+    it('pins every editor and demo MathLive asset to the compatible dependency version', () => {
+        const fs = require('fs');
+        const packageData = JSON.parse(fs.readFileSync('package.json', 'utf8'));
+        expect(packageData.dependencies.mathlive).to.equal('0.111.2');
+        for (const file of [
+            'src/demo/html/editor/equation_editor.html',
+            'src/demo/html/index.html',
+            'src/demo/html/v6.html',
+            'src/demo/ts/Demo.ts',
+        ]) {
+            const source = fs.readFileSync(file, 'utf8');
+            const assets = source.match(/https:\/\/unpkg\.com\/mathlive@[^'"\s]+/g);
+            expect(assets, file).not.to.equal(null);
+            for (const asset of assets) {
+                expect(asset, file).to.contain('mathlive@' + packageData.dependencies.mathlive + '/');
+            }
+        }
+    });
+
     it('inserts a thin space with Ctrl+Space', () => {
         const methods = loadEditorMethods();
         const state: any = {

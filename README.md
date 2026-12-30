@@ -4,6 +4,8 @@
 
 Equation Editor plugin for [TinyMCE](http://www.tinymce.com/) that uses [MathLive](https://mathlive.io).
 
+MathLive is pinned to **0.111.2**. Version 0.112.0 removed `convertLatexToMarkup()`, which this plugin uses for HTML storage and rendering. Host pages that provide MathLive must use 0.111.2 as well.
+
 ![Screenshot](screenshot.png)
 
 Available commands: https://mathlive.io/reference.html
