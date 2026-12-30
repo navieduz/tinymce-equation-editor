@@ -1,5 +1,8 @@
 # CHANGELOG
 
+## v1.1.18
+- Use `@naviedu/mathlive@0.112.1` for the bundled renderer and editor/demo CDN assets.
+
 ## v1.1.17
 - Upgrade MathLive to 0.112.1 and render formulas with `renderMathInElement()` in the browser.
 - Wait for DOM readiness before sending rendered formula updates and ignore unrelated window messages.
