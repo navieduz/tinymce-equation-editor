@@ -167,10 +167,10 @@ describe('Equation editor placeholder interaction', () => {
         });
     });
 
-    it('pins every editor and demo MathLive asset to the compatible dependency version', () => {
+    it('uses latest MathLive for the dependency and all editor and demo assets', () => {
         const fs = require('fs');
         const packageData = JSON.parse(fs.readFileSync('package.json', 'utf8'));
-        expect(packageData.dependencies['@naviedu/mathlive']).to.equal('0.112.1');
+        expect(packageData.dependencies['@naviedu/mathlive']).to.equal('latest');
         expect(packageData.dependencies.mathlive).to.equal(undefined);
         for (const file of [
             'src/demo/html/editor/equation_editor.html',

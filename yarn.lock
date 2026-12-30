@@ -273,7 +273,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@naviedu/mathlive@npm:0.112.1":
+"@naviedu/mathlive@npm:latest":
   version: 0.112.1
   resolution: "@naviedu/mathlive@npm:0.112.1"
   checksum: 10c0/1678910df514a6a3e043959625d11ae636ca32d4b88fe8c6de9a2c801cf26b8e3697486d1145219336c38a91a37c72ea946a27726ff6f0a969d32aa586ad87af
@@ -289,7 +289,7 @@ __metadata:
     "@ephox/mcagar": "npm:4.2.2"
     "@ephox/swag": "npm:4.2.1"
     "@ephox/tslint-rules": "npm:1.1.1"
-    "@naviedu/mathlive": "npm:0.112.1"
+    "@naviedu/mathlive": "npm:latest"
     "@types/mocha": "npm:^7.0.2"
     awesome-typescript-loader: "npm:^5.2.1"
     chai: "npm:^4.2.0"

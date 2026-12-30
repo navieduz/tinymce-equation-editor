@@ -1,5 +1,8 @@
 # CHANGELOG
 
+## v1.1.19
+- Follow the latest internal `@naviedu/mathlive` release in dependencies and editor/demo CDN assets.
+
 ## v1.1.18
 - Use `@naviedu/mathlive@0.112.1` for the bundled renderer and editor/demo CDN assets.
 
