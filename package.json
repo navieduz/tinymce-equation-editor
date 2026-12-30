@@ -72,6 +72,6 @@
   },
   "homepage": "https://github.com/navieduz/tinymce-equation-editor#readme",
   "dependencies": {
-    "mathlive": "0.112.1"
+    "@naviedu/mathlive": "0.112.1"
   }
 }

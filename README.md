@@ -4,7 +4,7 @@
 
 Equation Editor plugin for [TinyMCE](http://www.tinymce.com/) that uses [MathLive](https://mathlive.io).
 
-MathLive is pinned to **0.112.1**. Rendering uses the browser API `renderMathInElement()` while preserving the original LaTeX for storage. Host pages that provide MathLive must use 0.112.1 as well.
+`@naviedu/mathlive` is pinned to **0.112.1**. Rendering uses the browser API `renderMathInElement()` while preserving the original LaTeX for storage. Host pages that provide MathLive must use `@naviedu/mathlive@0.112.1` as well.
 
 ![Screenshot](screenshot.png)
 

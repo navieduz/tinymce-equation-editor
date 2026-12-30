@@ -170,7 +170,8 @@ describe('Equation editor placeholder interaction', () => {
     it('pins every editor and demo MathLive asset to the compatible dependency version', () => {
         const fs = require('fs');
         const packageData = JSON.parse(fs.readFileSync('package.json', 'utf8'));
-        expect(packageData.dependencies.mathlive).to.equal('0.112.1');
+        expect(packageData.dependencies['@naviedu/mathlive']).to.equal('0.112.1');
+        expect(packageData.dependencies.mathlive).to.equal(undefined);
         for (const file of [
             'src/demo/html/editor/equation_editor.html',
             'src/demo/html/index.html',
@@ -178,10 +179,10 @@ describe('Equation editor placeholder interaction', () => {
             'src/demo/ts/Demo.ts',
         ]) {
             const source = fs.readFileSync(file, 'utf8');
-            const assets = source.match(/https:\/\/unpkg\.com\/mathlive@[^'"\s]+/g);
+            const assets = source.match(/https:\/\/unpkg\.com\/@naviedu\/mathlive@[^'"\s]+/g);
             expect(assets, file).not.to.equal(null);
             for (const asset of assets) {
-                expect(asset, file).to.contain('mathlive@' + packageData.dependencies.mathlive + '/');
+                expect(asset, file).to.contain('@naviedu/mathlive@' + packageData.dependencies['@naviedu/mathlive'] + '/');
             }
         }
     });

@@ -1,4 +1,4 @@
-import { renderMathInElement } from 'mathlive';
+import { renderMathInElement } from '@naviedu/mathlive';
 export type LatexRenderer = (latex: string) => string;
 
 const createEquationDocument = (content: string): Document => {
