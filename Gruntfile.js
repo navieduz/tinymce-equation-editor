@@ -38,6 +38,7 @@ module.exports = function (grunt) {
                 plugins: [
                     swag.nodeResolve({
                         basedir: __dirname,
+                        forceFlat: false,
                         prefixes: {}
                     }),
                     swag.remapImports()

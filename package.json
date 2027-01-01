@@ -1,16 +1,16 @@
 {
   "name": "@naviedu/tinymce-equation-plugin",
   "version": "1.1.19",
-  "packageManager": "yarn@4.15.0",
+  "packageManager": "pnpm@11.28.2",
   "description": "Equation Editor plugin for TinyMCE that uses MathLive",
   "scripts": {
-    "prepublishOnly": "npm run lint && npm run build",
+    "prepublishOnly": "pnpm run lint && pnpm run build",
     "lint": "tslint src/**/*.ts",
     "build": "grunt",
     "test": "node_modules/@ephox/bedrock/bin/bedrock-auto.js --browser chrome -d src/test/ts/",
     "test-manual": "node_modules/@ephox/bedrock/bin/bedrock.js -d src/test/ts/",
-    "unit": "mocha",
-    "start": "NODE_OPTIONS=--openssl-legacy-provider && grunt webpack"
+    "unit": "TS_NODE_COMPILER_OPTIONS='{\"module\":\"commonjs\"}' mocha",
+    "start": "NODE_OPTIONS=--openssl-legacy-provider grunt webpack"
   },
   "keywords": [],
   "author": "insoutt",
@@ -42,7 +42,9 @@
     "tslint": "^5.11.0",
     "typescript": "5.6.3",
     "webpack": "^4.25.1",
-    "webpack-livereload-plugin": "^2.1.1"
+    "webpack-livereload-plugin": "^2.1.1",
+    "@types/node": "26.1.2",
+    "source-map-loader": "0.2.4"
   },
   "files": [
     "dist",
@@ -73,5 +75,8 @@
   "homepage": "https://github.com/navieduz/tinymce-equation-editor#readme",
   "dependencies": {
     "@naviedu/mathlive": "latest"
+  },
+  "engines": {
+    "node": ">=24 <25"
   }
 }

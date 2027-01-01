@@ -130,10 +130,10 @@ chosen LaTeX renderer. The plugin does not read prior `data-math` or
 Download or clone the repository and then run the following commands:
 
 ```
-yarn
+pnpm install
 ```
 ```
-yarn start
+pnpm run start
 ```
 ```
 node_modules/http-server/bin/http-server
@@ -144,7 +144,7 @@ And visit http://localhost:8080/src/demo/html/ to test the editor
 
 ### Testing
 
-Run `yarn unit`
+Run `pnpm run unit`
 
 ### Pull Requests
 

@@ -1,0 +1,5 @@
+allowBuilds:
+  "fsevents": true
+  "deasync": false
+  "core-js": false
+  "core-js-pure": false
