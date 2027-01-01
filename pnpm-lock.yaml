@@ -35,7 +35,7 @@ importers:
         version: 26.1.2
       awesome-typescript-loader:
         specifier: ^5.2.1
-        version: 5.2.1(supports-color@6.0.0)(typescript@5.6.3)
+        version: 5.2.1(supports-color@6.0.0)(typescript@5.9.3)
       chai:
         specifier: ^4.2.0
         version: 4.2.0
@@ -59,7 +59,7 @@ importers:
         version: 2.0.0(grunt@1.6.2)(terser@5.49.0)
       grunt-tslint:
         specifier: ^5.0.2
-        version: 5.0.2(grunt@1.6.2)(tslint@5.20.1(typescript@5.6.3))
+        version: 5.0.2(grunt@1.6.2)(tslint@5.20.1(typescript@5.9.3))
       grunt-webpack:
         specifier: ^3.1.3
         version: 3.1.3(webpack@4.43.0(supports-color@6.0.0))
@@ -83,19 +83,19 @@ importers:
         version: 5.6.0
       ts-loader:
         specifier: ^5.3.0
-        version: 5.4.5(supports-color@6.0.0)(typescript@5.6.3)
+        version: 5.4.5(supports-color@6.0.0)(typescript@5.9.3)
       ts-node:
         specifier: ^8.0.2
-        version: 8.10.2(typescript@5.6.3)
+        version: 8.10.2(typescript@5.9.3)
       tslib:
         specifier: ^1.9.3
         version: 1.13.0
       tslint:
         specifier: ^5.11.0
-        version: 5.20.1(typescript@5.6.3)
+        version: 5.20.1(typescript@5.9.3)
       typescript:
-        specifier: 5.6.3
-        version: 5.6.3
+        specifier: 5.9.3
+        version: 5.9.3
       webpack:
         specifier: ^4.25.1
         version: 4.43.0(supports-color@6.0.0)
@@ -3121,8 +3121,8 @@ packages:
     engines: {node: '>=4.2.0'}
     hasBin: true
 
-  typescript@5.6.3:
-    resolution: {integrity: sha512-hjcS1mhfuyi4WW8IWtjP7brDrG2cuDZukyrYrSauoXGNgx0S7zceP07adYkJycEr56BOUTNPzbInooiN3fn1qw==}
+  typescript@5.9.3:
+    resolution: {integrity: sha512-jl1vZzPDinLr9eUt3J/t7V6FgNEw9QjvBPdysz9KfQDD41fQrC2Y4vKQdiaUpFT4bXlb1RHhLpp8wtm6M5TgSw==}
     engines: {node: '>=14.17'}
     hasBin: true
 
@@ -3867,7 +3867,7 @@ snapshots:
 
   atob@2.1.2: {}
 
-  awesome-typescript-loader@5.2.1(supports-color@6.0.0)(typescript@5.6.3):
+  awesome-typescript-loader@5.2.1(supports-color@6.0.0)(typescript@5.9.3):
     dependencies:
       chalk: 2.4.2
       enhanced-resolve: 4.2.0
@@ -3876,7 +3876,7 @@ snapshots:
       micromatch: 3.1.10(supports-color@6.0.0)
       mkdirp: 0.5.5
       source-map-support: 0.5.21
-      typescript: 5.6.3
+      typescript: 5.9.3
       webpack-log: 1.2.0
     transitivePeerDependencies:
       - supports-color
@@ -5201,10 +5201,10 @@ snapshots:
       grunt: 1.6.2
       terser: 5.49.0
 
-  grunt-tslint@5.0.2(grunt@1.6.2)(tslint@5.20.1(typescript@5.6.3)):
+  grunt-tslint@5.0.2(grunt@1.6.2)(tslint@5.20.1(typescript@5.9.3)):
     dependencies:
       grunt: 1.6.2
-      tslint: 5.20.1(typescript@5.6.3)
+      tslint: 5.20.1(typescript@5.9.3)
 
   grunt-webpack@3.1.3(webpack@4.43.0(supports-color@6.0.0)):
     dependencies:
@@ -7014,24 +7014,24 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  ts-loader@5.4.5(supports-color@6.0.0)(typescript@5.6.3):
+  ts-loader@5.4.5(supports-color@6.0.0)(typescript@5.9.3):
     dependencies:
       chalk: 2.4.2
       enhanced-resolve: 4.2.0
       loader-utils: 1.4.0
       micromatch: 3.1.10(supports-color@6.0.0)
       semver: 5.7.1
-      typescript: 5.6.3
+      typescript: 5.9.3
     transitivePeerDependencies:
       - supports-color
 
-  ts-node@8.10.2(typescript@5.6.3):
+  ts-node@8.10.2(typescript@5.9.3):
     dependencies:
       arg: 4.1.3
       diff: 4.0.2
       make-error: 1.3.6
       source-map-support: 0.5.21
-      typescript: 5.6.3
+      typescript: 5.9.3
       yn: 3.1.1
 
   tsconfig-paths-webpack-plugin@3.2.0:
@@ -7051,7 +7051,7 @@ snapshots:
 
   tslib@1.13.0: {}
 
-  tslint@5.20.1(typescript@5.6.3):
+  tslint@5.20.1(typescript@5.9.3):
     dependencies:
       '@babel/code-frame': 7.10.4
       builtin-modules: 1.1.1
@@ -7065,13 +7065,13 @@ snapshots:
       resolve: 1.22.12
       semver: 5.7.1
       tslib: 1.13.0
-      tsutils: 2.29.0(typescript@5.6.3)
-      typescript: 5.6.3
+      tsutils: 2.29.0(typescript@5.9.3)
+      typescript: 5.9.3
 
-  tsutils@2.29.0(typescript@5.6.3):
+  tsutils@2.29.0(typescript@5.9.3):
     dependencies:
       tslib: 1.13.0
-      typescript: 5.6.3
+      typescript: 5.9.3
 
   tty-browserify@0.0.0: {}
 
@@ -7102,7 +7102,7 @@ snapshots:
 
   typescript@3.9.6: {}
 
-  typescript@5.6.3: {}
+  typescript@5.9.3: {}
 
   typical@2.6.1: {}
 
